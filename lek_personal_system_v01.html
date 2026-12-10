@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<title>LEK — Personal System</title>
+<style>
+:root{--bg:#101216;--panel:#191d24;--panel2:#202630;--line:#303744;--text:#f2f4f7;--muted:#9aa4b2;--accent:#b8f34a;--blue:#77b7ff;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#293329 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px}.brand span{color:var(--accent)}.date{font-size:12px;color:var(--muted);margin-top:4px}
+.level-pill{border:1px solid #536238;background:#252d1c;color:var(--accent);border-radius:30px;padding:8px 11px;font-size:12px;font-weight:700}
+h1{font-size:27px;margin:12px 0 5px}h2{font-size:18px;margin:0 0 14px}h3{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px}.hero{background:linear-gradient(130deg,#252d22,#1a2024 65%);border:1px solid #3c4930;border-radius:22px;padding:19px;margin:8px 0 18px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--accent);font-weight:800}
+.xp{font-size:26px;font-weight:850;margin:7px 0 2px}.xp small{font-size:13px;color:var(--muted);font-weight:500}
+.progress{height:8px;background:#343b33;border-radius:20px;overflow:hidden;margin:13px 0 7px}.progress>i{display:block;height:100%;background:var(--accent);border-radius:20px;width:0;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 1px 11px}.link{border:0;background:none;color:var(--accent);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:11px}.grow{flex:1;min-width:0}.emoji{width:39px;height:39px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:19px}
+.item-title{font-weight:700;font-size:14px}.item-meta{font-size:11px;color:var(--muted);margin-top:4px}
+.check{width:27px;height:27px;border:1.5px solid #566171;border-radius:9px;background:transparent;color:#101216;font-weight:900}.check.done{background:var(--accent);border-color:var(--accent)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(17,19,23,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}
+.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:7px 1px;border-radius:12px}.nav button strong{display:block;font-size:18px;margin-bottom:3px;font-weight:500}.nav button.active{color:var(--accent);background:#252d20}
+.page{display:none}.page.active{display:block}
+.primary{border:0;background:var(--accent);color:#14180e;font-weight:800;border-radius:12px;padding:11px 14px}
+.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 12px}
+input,textarea{width:100%;background:#11151a;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}.form{display:flex;gap:8px;margin:10px 0 16px}.form input{min-width:0}
+.tag{font-size:10px;color:var(--accent);background:#29321f;padding:5px 8px;border-radius:20px}
+.goalbar{height:5px;background:#303743;border-radius:9px;margin-top:10px;overflow:hidden}.goalbar i{display:block;height:100%;background:var(--blue)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:12px;color:var(--muted)}.day.today{border-color:var(--accent);color:var(--accent)}.day.marked:after{content:"";width:4px;height:4px;background:var(--accent);border-radius:50%;position:absolute;margin-top:26px}
+.map-tile{background:linear-gradient(135deg,#26362e,#20252c);border:1px solid #3c5143;border-radius:17px;padding:17px;margin-bottom:12px;min-height:125px;display:flex;flex-direction:column;justify-content:space-between}
+.map-tile b{font-size:19px}.map-tile span{font-size:11px;color:#b5c2ba}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.small-btn{border:0;background:none;color:var(--muted);padding:6px;font-size:17px}
+.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#e8f6c9;color:#18200d;padding:10px 15px;border-radius:20px;font-size:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}.toast.show{opacity:1}
+@media(min-width:600px){.app{padding-top:22px}.nav{bottom:14px;border:1px solid var(--line);border-radius:18px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 32px));padding:8px}.app{padding-bottom:110px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">LEK<span>.</span></div><div class="date" id="todayText"></div></div><div class="level-pill" id="levelPill">LVL 1 · 0 XP</div></header>
+
+<section class="page active" id="home">
+  <div class="hero"><div class="hero-top"><div><div class="eyebrow">PERSONAL PROGRESS</div><h1>Твой день. Твои правила.</h1><div class="sub" id="greeting">Маленькие действия складываются в результат.</div></div><div style="font-size:28px">◈</div></div>
+  <div class="xp"><span id="xpNum">0</span> <small>XP всего</small></div><div class="progress"><i id="xpBar"></i></div><div class="sub" id="xpHint">До следующего уровня: 100 XP</div></div>
+  <div class="stats"><div class="stat"><b id="doneCount">0/0</b><span>Привычки сегодня</span></div><div class="stat"><b id="streakCount">0</b><span>Дней активности</span></div><div class="stat"><b id="goalCount">0</b><span>Активные цели</span></div></div>
+  <div class="section-head"><h2>Сегодняшние привычки</h2><button class="link" onclick="showPage('habits')">Все привычки →</button></div><div id="homeHabits"></div>
+  <div class="section-head"><h2>Фокус</h2><button class="link" onclick="showPage('goals')">Мои цели →</button></div><div id="homeGoals"></div>
+</section>
+
+<section class="page" id="habits"><div class="section-head"><div><div class="eyebrow">DAILY ROUTINE</div><h1>Привычки</h1></div><span class="tag" id="habitSummary">0 выполнено</span></div>
+  <form class="form" id="habitForm"><input id="habitInput" maxlength="45" placeholder="Например, читать 20 минут" required><button class="primary">＋</button></form><div id="habitList"></div>
+</section>
+
+<section class="page" id="goals"><div class="eyebrow">LONG-TERM PROGRESS</div><h1>Цели и проекты</h1><form class="form" id="goalForm"><input id="goalInput" maxlength="55" placeholder="Новая цель..." required><button class="primary">＋</button></form><div id="goalList"></div></section>
+
+<section class="page" id="stats"><div class="eyebrow">YOUR PERFORMANCE</div><h1>Статистика</h1><div class="hero"><div class="eyebrow">TOTAL EXPERIENCE</div><div class="xp"><span id="statXp">0</span> <small>XP</small></div><div class="sub">Опыт начисляется за выполнение привычек.</div></div><div class="stats"><div class="stat"><b id="statDone">0</b><span>Отметок выполнено</span></div><div class="stat"><b id="statHabits">0</b><span>Привычек создано</span></div><div class="stat"><b id="statGoals">0</b><span>Целей создано</span></div></div><div class="card"><h3>Уровень</h3><div class="row"><div class="grow"><b id="statLevel">1</b><div class="sub">Текущий уровень</div></div><span class="tag" id="statNext">100 XP до LVL 2</span></div><div class="progress"><i id="statBar"></i></div></div><div class="sub">Серия дней появится после накопления истории выполнения. Пропуски не отнимают опыт.</div></section>
+
+<section class="page" id="calendar"><div class="eyebrow">ACTIVITY HISTORY</div><h1>Календарь</h1><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:14px"><button class="secondary" onclick="changeMonth(-1)">←</button><b id="monthLabel"></b><button class="secondary" onclick="changeMonth(1)">→</button></div><div class="calendar" id="calendarGrid"></div></div><div class="sub">Точки отмечают дни, когда ты выполнял привычки.</div><div class="section-head"><h2>Другие разделы</h2></div><div class="card row"><div class="emoji">⌖</div><div class="grow"><div class="item-title">GTA Maps</div><div class="item-meta">Карты GTA V и GTA VI</div></div><button class="secondary" onclick="showPage('maps')">Открыть</button></div><div class="card row"><div class="emoji">⚙</div><div class="grow"><div class="item-title">Настройки</div><div class="item-meta">Уведомления и резервная копия</div></div><button class="secondary" onclick="showPage('settings')">Открыть</button></div></section>
+
+<section class="page" id="maps"><div class="eyebrow">OPEN WORLD COLLECTION</div><h1>GTA Maps</h1><p class="sub">Твой личный атлас игровых миров. Подробные карты и интересные места добавим следующим этапом.</p><div class="map-tile"><div><span>GRAND THEFT AUTO VI</span><b>Leonida</b></div><span>Vice City · Keys · Grassrivers · Mount Kalaga</span></div><div class="map-tile"><div><span>GRAND THEFT AUTO V</span><b>San Andreas</b></div><span>Los Santos · Blaine County · Alamo Sea</span></div><div class="card"><h3>Следующий этап</h3><div class="sub">Метки интересных мест, избранное, личные заметки и категории локаций.</div></div></section>
+
+<section class="page" id="settings"><div class="eyebrow">PERSONAL SYSTEM</div><h1>Настройки</h1><div class="card"><h3>Напоминания</h3><p class="sub">Разреши уведомления, чтобы браузер мог показывать напоминания. Поддержка зависит от способа запуска приложения.</p><button class="secondary" onclick="enableNotifications()">Включить уведомления</button><div class="sub" id="notifyStatus" style="margin-top:9px"></div></div><div class="card"><h3>Данные</h3><p class="sub">Прогресс хранится в браузере на этом устройстве.</p><button class="secondary" onclick="exportData()">Экспортировать резервную копию</button> <button class="secondary" onclick="resetData()">Сбросить данные</button></div><div class="card"><h3>О приложении</h3><div class="brand">LEK<span>.</span></div><div class="sub">Personal System · Prototype 0.1</div></div></section>
+</div>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>Главная</button>
+<button data-page="habits" onclick="showPage('habits')"><strong>✓</strong>Привычки</button>
+<button data-page="goals" onclick="showPage('goals')"><strong>◎</strong>Цели</button>
+<button data-page="stats" onclick="showPage('stats')"><strong>▥</strong>Статистика</button>
+<button data-page="calendar" onclick="showPage('calendar')"><strong>▦</strong>Ещё</button>
+</div></nav><div class="toast" id="toast"></div>
+<script>
+const KEY='lek_personal_system_v01';
+const today=()=>new Date().toISOString().slice(0,10);
+let state=load();
+let monthView=new Date();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{habits:[],goals:[],xp:0,history:{}}}catch(e){return{habits:[],goals:[],xp:0,history:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function xpLevel(){return Math.floor(state.xp/100)+1}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='calendar')renderCalendar();window.scrollTo(0,0)}
+function addHabit(name){state.habits.push({id:Date.now(),name,created:today()});save();showToast('Привычка добавлена')}
+function toggleHabit(id){let h=state.habits.find(x=>x.id===id);if(!h)return;let d=today();state.history[d]??=[];let arr=state.history[d];if(arr.includes(id)){arr.splice(arr.indexOf(id),1);state.xp=Math.max(0,state.xp-10);showToast('Отметка отменена · −10 XP')}else{arr.push(id);state.xp+=10;showToast('+10 XP · Отличная работа')}save()}
+function deleteHabit(id){state.habits=state.habits.filter(h=>h.id!==id);Object.values(state.history).forEach(a=>{let i=a.indexOf(id);if(i>=0)a.splice(i,1)});save()}
+function addGoal(name){state.goals.push({id:Date.now(),name,done:false});save();showToast('Цель добавлена')}
+function toggleGoal(id){let g=state.goals.find(x=>x.id===id);if(!g)return;g.done=!g.done;if(g.done){state.xp+=30;showToast('+30 XP · Цель достигнута')}else{state.xp=Math.max(0,state.xp-30)}save()}
+function deleteGoal(id){state.goals=state.goals.filter(g=>g.id!==id);save()}
+function habitCard(h){let done=(state.history[today()]||[]).includes(h.id);return `<div class="card row"><div class="emoji">◈</div><div class="grow"><div class="item-title">${esc(h.name)}</div><div class="item-meta">${done?'Выполнено сегодня':'Ежедневная привычка'} · +10 XP</div></div><button class="check ${done?'done':''}" onclick="toggleHabit(${h.id})">${done?'✓':''}</button><button class="small-btn" onclick="deleteHabit(${h.id})">×</button></div>`}
+function goalCard(g){return `<div class="card row"><div class="emoji">${g.done?'🏆':'◎'}</div><div class="grow"><div class="item-title" style="${g.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(g.name)}</div><div class="item-meta">${g.done?'Завершено':'В процессе'} · ${g.done?'Награда получена':'+30 XP за завершение'}</div></div><button class="check ${g.done?'done':''}" onclick="toggleGoal(${g.id})">${g.done?'✓':''}</button><button class="small-btn" onclick="deleteGoal(${g.id})">×</button></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let done=(state.history[today()]||[]).length,active=state.goals.filter(g=>!g.done).length,lvl=xpLevel(),within=state.xp%100;
+document.getElementById('todayText').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('levelPill').textContent=`LVL ${lvl} · ${state.xp} XP`;document.getElementById('xpNum').textContent=state.xp;document.getElementById('xpBar').style.width=within+'%';document.getElementById('xpHint').textContent=`${100-within} XP до следующего уровня`;
+document.getElementById('doneCount').textContent=`${done}/${state.habits.length}`;document.getElementById('streakCount').textContent=Object.keys(state.history).filter(k=>state.history[k].length).length;document.getElementById('goalCount').textContent=active;
+document.getElementById('homeHabits').innerHTML=state.habits.length?state.habits.slice(0,4).map(h=>habitCard(h)).join(''):'<div class="empty">Пока нет привычек. Добавь первую во вкладке «Привычки».</div>';
+document.getElementById('homeGoals').innerHTML=state.goals.length?state.goals.filter(g=>!g.done).slice(0,2).map(goalCard).join(''):'<div class="empty">Добавь цель, к которой хочешь двигаться.</div>';
+document.getElementById('habitList').innerHTML=state.habits.length?state.habits.map(h=>habitCard(h)).join(''):'<div class="empty">Здесь появятся твои ежедневные привычки.</div>';document.getElementById('habitSummary').textContent=`${done} / ${state.habits.length} сегодня`;
+document.getElementById('goalList').innerHTML=state.goals.length?state.goals.map(goalCard).join(''):'<div class="empty">Пока нет целей. Добавь первую выше.</div>';
+document.getElementById('statXp').textContent=state.xp;document.getElementById('statDone').textContent=Object.values(state.history).reduce((a,b)=>a+b.length,0);document.getElementById('statHabits').textContent=state.habits.length;document.getElementById('statGoals').textContent=state.goals.length;document.getElementById('statLevel').textContent=lvl;document.getElementById('statNext').textContent=`${100-within} XP до LVL ${lvl+1}`;document.getElementById('statBar').style.width=within+'%';}
+document.getElementById('habitForm').addEventListener('submit',e=>{e.preventDefault();let x=document.getElementById('habitInput');if(x.value.trim())addHabit(x.value.trim());x.value=''});
+document.getElementById('goalForm').addEventListener('submit',e=>{e.preventDefault();let x=document.getElementById('goalInput');if(x.value.trim())addGoal(x.value.trim());x.value=''});
+function changeMonth(n){monthView.setMonth(monthView.getMonth()+n);renderCalendar()}
+function renderCalendar(){let y=monthView.getFullYear(),m=monthView.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,total=new Date(y,m+1,0).getDate();document.getElementById('monthLabel').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let out=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="day" style="min-height:25px;border:0;background:none">${x}</div>`).join('');for(let i=0;i<offset;i++)out+='<div></div>';for(let d=1;d<=total;d++){let key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,cls='day'+(key===today()?' today':'')+((state.history[key]||[]).length?' marked':'');out+=`<div class="${cls}">${d}</div>`}document.getElementById('calendarGrid').innerHTML=out}
+async function enableNotifications(){if(!('Notification'in window)){document.getElementById('notifyStatus').textContent='Этот браузер не поддерживает уведомления.';return}let p=await Notification.requestPermission();document.getElementById('notifyStatus').textContent=p==='granted'?'Уведомления разрешены. Настройку расписания добавим позже.':'Разрешение не предоставлено.'}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lek-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Точно удалить все привычки, цели и прогресс?')){state={habits:[],goals:[],xp:0,history:{}};save();showToast('Данные сброшены')}}
+render();renderCalendar();
+</script>
+</body></html>
